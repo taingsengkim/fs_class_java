@@ -36,6 +36,7 @@ public class StudentMapper {
 
     public Student mapFromStudentUpdateDtoToStudent(StudentUpdateDto studentUpdateDto){
         Student student = new Student();
+        student.setUuid(studentUpdateDto.uuid());
         student.setUsername(studentUpdateDto.username());
         student.setEmail(studentUpdateDto.email());
         student.setProfile(studentUpdateDto.profile());

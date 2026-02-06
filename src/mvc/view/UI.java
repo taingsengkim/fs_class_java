@@ -88,7 +88,7 @@ public class UI {
                   System.out.print("[+] Insert day: ");
                   Integer day = new Scanner(System.in).nextInt();
                   LocalDate bod = LocalDate.of(year,month,day);
-                  StudentUpdateDto studentUpdateDto = new StudentUpdateDto(name,email,profile,bod);
+                  StudentUpdateDto studentUpdateDto = new StudentUpdateDto(uuid,name,email,profile,bod);
                     if(studentController.updateByUUID(studentUpdateDto)>0){
                         System.out.println("Student Updated Successfully!");
                         break;

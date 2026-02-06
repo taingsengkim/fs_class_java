@@ -116,7 +116,7 @@ public class StudentRepository {
         try(Connection connection = DriverManager.getConnection(url,username,password)) {
             String SQL = """
                   UPDATE students
-                    SET user_name =?, email = ?,  password = ?,profile = ?, card_id = ?, birth_of_date = ?
+                    SET user_name =?, email = ? ,profile = ? ,birth_of_date = ?
                      WHERE uuid = ?;
                                                           
             """;
@@ -124,11 +124,9 @@ public class StudentRepository {
             PreparedStatement pstm = connection.prepareStatement(SQL);
             pstm.setString(1, student.getUsername());
             pstm.setString(2,student.getEmail());
-            pstm.setString(3,student.getPassword());
-            pstm.setString(4,student.getProfile());
-            pstm.setString(5,student.getCardId());
-            pstm.setDate(6, Date.valueOf(student.getBirthOfDate()));
-            pstm.setString(7, student.getUuid());
+            pstm.setString(3,student.getProfile());
+            pstm.setDate(4, Date.valueOf(student.getBirthOfDate()));
+            pstm.setString(5, student.getUuid());
             int rowAffected = pstm.executeUpdate();
             if(rowAffected>0){
                 return 1;
